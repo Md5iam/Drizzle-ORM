@@ -5,6 +5,7 @@ import { usersTable } from "./db/schema/users";
 import { db } from "./db/index";
 import { eq } from 'drizzle-orm'
 import { userRouters } from "./modules/user/user.routes";
+import { globalErrorHandler } from "./errors/globalErrorHandler";
 
 export const app = express();
 
@@ -26,3 +27,6 @@ app.use((_req: Request, res: Response) =>{
 		message: "Route not found"
 	})
 })
+
+// global error Handling Middleware
+app.use(globalErrorHandler)
