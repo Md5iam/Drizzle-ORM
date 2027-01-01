@@ -2,7 +2,7 @@ import * as userService from "./user.service"
 import type { Request, Response } from "express"
 import { createUserSchema } from "./user.validation";
 import { z } from "zod"
-import { sendResponse } from "../../utils/sendResponse";
+import { sendResponse } from "@/utils/sendResponse";
 
 export const createUser = async (req: Request, res: Response) => {
     const result = await userService.createUser(req.body);
