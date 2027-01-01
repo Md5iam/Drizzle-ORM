@@ -1,5 +1,5 @@
 import { usersTable } from "./users"
-import { integer, pgTable } from "drizzle-orm/pg-core"
+import { integer, pgTable, text, varchar } from "drizzle-orm/pg-core"
 
 export const profilesTable = pgTable("profiles", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -7,4 +7,9 @@ export const profilesTable = pgTable("profiles", {
     .notNull()
     .unique()
     .references(() => usersTable.id, { onDelete: "cascade" }),
+  bio: text(),
+  avatarUrl: varchar("avarat_url", {length: 255}),
 })
+
+export type Profile = typeof profilesTable.$inferSelect
+export type NewProfile = typeof profilesTable.$inferInsert
